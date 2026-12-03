@@ -1,12 +1,15 @@
 
-const CACHE_NAME = "dumplingpos-v1";
+const CACHE_NAME = "dumplingpos-v2";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
     "./script.js",
-    "./manifest.json"
+    "./manifest.json",
+    "./xlsx.full.min.js",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -42,3 +45,4 @@ self.addEventListener("fetch", event => {
         })
     );
 });
+
