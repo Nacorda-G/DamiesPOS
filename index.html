@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <title>DumplingPOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>DumplingPOS</h1>
+        <p>Small Business Point of Sale</p>
+    </header>
+
+    <main class="pos-container">
+
+        <!-- PRODUCT MENU -->
+        <section class="menu-section">
+            <h2>Product Menu</h2>
+            <p>Select products to add them to the order.</p>
+
+            <div id="product-menu" class="product-grid">
+                <!-- Products will appear here -->
+            </div>
+        </section>
+
+        <!-- SHOPPING CART -->
+        <section class="cart-section">
+            <h2>Current Order</h2>
+
+            <div id="cart-items">
+                <p class="empty-message">No products added yet.</p>
+            </div>
+
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">₱0.00</strong>
+            </div>
+
+            <button id="clear-cart" class="clear-button">
+                Clear Order
+            </button>
+        </section>
+
+        <!-- CHECKOUT SECTION -->
+        <section class="checkout-section">
+
+            <h2>Checkout</h2>
+
+            <div class="checkout-total">
+                <span>Amount to Pay</span>
+                <strong id="checkout-total">₱0.00</strong>
+            </div>
+
+            <label for="amount-paid">Amount Received</label>
+            <input
+                type="number"
+                id="amount-paid"
+                placeholder="Enter amount received"
+                min="0"
+                step="0.01"
+                oninput="if (this.value < 0) this.value = 0;"
+            >
+
+            <div class="change-display">
+                <span>Change</span>
+                <strong id="change-amount">₱0.00</strong>
+            </div>
+
+            <button id="complete-sale" type="button">
+                Complete Sale
+            </button>
+
+        </section>
+
+
+        <!-- SALES HISTORY -->
+        <section class="sales-history-section">
+
+            <h2>Sales History</h2>
+            <p>View your completed transactions.</p>
+
+            <div class="sales-summary">
+                <div>
+                    <span>Total Transactions</span>
+                    <strong id="sales-count">0</strong>
+                </div>
+
+                <div>
+                    <span>Total Sales</span>
+                    <strong id="sales-total">₱0.00</strong>
+                </div>
+            </div>
+
+            <button id="refresh-sales" type="button">
+                Refresh Sales
+            </button>
+            <button id="export-excel" type="button">Export to Excel</button>
+
+            <div id="sales-list">
+                <p>No sales recorded yet.</p>
+            </div>
+
+        </section>
+
+        <!-- DAILY SALES REPORT -->
+        <section class="daily-report-section">
+
+            <h2>Daily Sales Report</h2>
+
+            <label for="report-date">Select Date:</label>
+            <input type="date" id="report-date">
+
+            <div class="report-summary">
+
+                <div>
+                    <span>Total Sales</span>
+                    <strong id="daily-total">₱0.00</strong>
+                </div>
+
+                <div>
+                    <span>Transactions</span>
+                    <strong id="daily-transactions">0</strong>
+                </div>
+
+                <div>
+                    <span>Items Sold</span>
+                    <strong id="daily-items">0</strong>
+                </div>
+
+            </div>
+
+            <h3>Best-Selling Products</h3>
+
+            <div id="best-selling-products">
+                No sales recorded yet.
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY MANAGEMENT -->
+        <section class="inventory-section">
+
+            <h2>Inventory Management</h2>
+            <p>Monitor product stocks and add new stock when needed.</p>
+
+            <div class="inventory-summary">
+                <h3>Current Inventory</h3>
+
+                <div id="inventory-list">
+                    <p>Inventory will appear here.</p>
+                </div>
+            </div>
+
+            <div class="add-stock-section">
+
+                <h3>Add Stock</h3>
+
+                <label for="inventory-product">Select Product</label>
+                <select id="inventory-product">
+                    <option value="">Select a product</option>
+                </select>
+
+                <label for="stock-quantity">Quantity to Add</label>
+                <input
+                    type="number"
+                    id="stock-quantity"
+                    min="1"
+                    step="1"
+                    placeholder="Enter quantity"
+                >
+
+                <button id="add-stock" type="button">
+                    Add Stock
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAOFAN CUSTOMIZATION MODAL -->
+    <div id="chaofan-modal" class="modal">
+        <div class="modal-content">
+
+            <h2>Customize Classic Chaofan</h2>
+
+            <label for="chaofan-protein">Choose Protein</label>
+            <select id="chaofan-protein">
+                <option value="Pork">Pork</option>
+                <option value="Chicken">Chicken</option>
+            </select>
+
+            <label for="chaofan-flavor">Choose Flavor</label>
+            <select id="chaofan-flavor">
+                <option value="Plain">Plain</option>
+                <option value="Spicy">Spicy</option>
+            </select>
+
+            <label for="chaofan-topping">Choose One Topping</label>
+            <select id="chaofan-topping">
+                <option value="none">No Topping (+₱0)</option>
+                <option value="dumplings">Dumplings 3 pcs (+₱45)</option>
+                <option value="lumpia">Lumpia 3 pcs (+₱30)</option>
+                <option value="longganisa">Longganisa 3 pcs (+₱45)</option>
+                <option value="porkbelly">Pork Belly 1 pc (+₱74)</option>
+                <option value="siomai">Fried Siomai 3 pcs (+₱35)</option>
+            </select>
+
+            <label for="chaofan-drink">Choose Drink</label>
+            <select id="chaofan-drink">
+                <option value="none">Without Drink</option>
+                <option value="Coke 290ml">Coke 290ml (+₱25)</option>
+                <option value="Sprite 290ml">Sprite 290ml (+₱25)</option>
+                <option value="Royal 290ml">Royal 290ml (+₱25)</option>
+            </select>
+
+            <div class="modal-total">
+                Total: <strong id="chaofan-price">₱75.00</strong>
+            </div>
+
+            <div class="modal-buttons">
+                <button id="cancel-chaofan" type="button">Cancel</button>
+                <button id="add-chaofan" type="button">Add to Order</button>
+            </div>
+
+        </div>
+    </div>
+
+<!-- RAMEN CUSTOMIZATION MODAL -->
+<div id="ramen-modal" class="modal">
+    <div class="modal-content">
+        <h2>Customize Your Ramen</h2>
+
+        <label for="ramen-base">Choose Ramen:</label>
+        <select id="ramen-base">
+            <option value="jin-ramen">Jin Ramen (Mild) - ₱89</option>
+            <option value="shin-ramen">Shin Ramen (Spicy) - ₱89</option>
+        </select>
+
+        <h3>Choose Add-ons</h3>
+
+        <div class="ramen-addons">
+            <label>
+                <input type="checkbox" name="ramen-addon" value="egg">
+                Egg - ₱20
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="cheese">
+                Cheese - ₱20
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="ramen-dumplings">
+                Dumplings - ₱30
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="fish-tofu">
+                Fish Tofu - ₱30
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="crab-stick">
+                Crab Stick - ₱35
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="seaweeds">
+                Seaweeds - ₱25
+            </label>
+
+            <label>
+                <input type="checkbox" name="ramen-addon" value="kimchi">
+                Kimchi - ₱25
+            </label>
+        </div>
+
+        <h3>Total: ₱<span id="ramen-price">89</span></h3>
+
+        <button type="button" id="cancel-ramen">Cancel</button>
+        <button type="button" id="add-ramen">Add to Cart</button>
+    </div>
+</div>
+
+
+</main>
+
+<script src="xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(registration => {
+                    console.log("DumplingPOS offline support is ready!");
+                })
+                .catch(error => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
+
+</body>
+</html>
